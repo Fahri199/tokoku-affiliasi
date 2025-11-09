@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOKOKU - Affiliate Shopee</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="logo-container">
+      <img src="logo.png" alt="Logo Tokoku" class="logo" />
+      <h1>TOKOKU</h1>
+    </div>
+
+    <p class="description">
+      Selamat datang di <b>TOKOKU</b> — tempat kamu menemukan inspirasi fashion dan gaya hidup terbaik!  
+      Kami bekerja sama dengan <b>Shopee</b> untuk menghadirkan berbagai produk pilihan dari atasan, bawahan, hingga sepatu — semuanya bisa kamu beli langsung lewat tautan afiliasi kami.
+    </p>
+
+    <nav class="category-nav">
+      <button onclick="loadCategory('atasan')">Atasan</button>
+      <button onclick="loadCategory('bawahan')">Bawahan</button>
+      <button onclick="loadCategory('sepatu')">Sepatu</button>
+    </nav>
+  </header>
+
+  <main>
+    <h2 id="categoryTitle">Pilih Kategori Produk</h2>
+
+    <div id="filterSection" class="filter-section" style="display: none;">
+      <label for="priceFilter">Kelompok Harga:</label>
+      <select id="priceFilter" onchange="filterByPrice()">
+        <option value="all">Semua</option>
+        <option value="murah">Murah ( < Rp 100.000 )</option>
+        <option value="sedang">Sedang ( Rp 100.000 - Rp 200.000 )</option>
+        <option value="mahal">Premium ( > Rp 200.000 )</option>
+      </select>
+    </div>
+
+    <div id="productList" class="product-list">
+      <p>Silakan pilih kategori di atas untuk menampilkan produk.</p>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 TOKOKU | Kelompok 5</p>
+  </footer>
+
+  <script>
+    const demoProducts = {
+      atasan: [
+        { name: "Kaos Oversized Pria", image: "https://down-id.img.susercontent.com/file/id-11134207-7r98x-lr9ax9n7zv86e3", price: 79000, url: "https://shopee.co.id" },
+        { name: "Kemeja Flanel Premium", image: "https://down-id.img.susercontent.com/file/id-11134207-7r992-lr8cvt3u45z3e3", price: 120000, url: "https://shopee.co.id" },
+        { name: "Sweater Rajut Wanita", image: "https://down-id.img.susercontent.com/file/id-11134207-7r98x-lr9au4q7hv86e3", price: 95000, url: "https://shopee.co.id" },
+      ],
+      bawahan: [
+        { name: "Celana Jeans Slim Fit", image: "https://down-id.img.susercontent.com/file/id-11134207-7r98z-lr8cuft7qv87e3", price: 150000, url: "https://shopee.co.id" },
+        { name: "Rok Midi Polos", image: "https://down-id.img.susercontent.com/file/id-11134207-7r98x-lr9auqh7zv86e3", price: 110000, url: "https://shopee.co.id" },
+        { name: "Celana Jogger Unisex", image: "https://down-id.img.susercontent.com/file/id-11134207-7r98x-lr9avbc7hv86e3", price: 89000, url: "https://shopee.co.id" },
+      ],
+      sepatu: [
+        { name: "Sneakers Pria Trendy", image: "https://down-id.img.susercontent.com/file/id-11134207-7r98x-lr8ctz87zv86e3", price: 230000, url: "https://shopee.co.id" },
+        { name: "Flat Shoes Wanita", image: "https://down-id.img.susercontent.com/file/id-11134207-7r98z-lr8cv4t7qv87e3", price: 145000, url: "https://shopee.co.id" },
+        { name: "Sandal Santai Kasual", image: "https://down-id.img.susercontent.com/file/id-11134207-7r992-lr8cvpn7zv86e3", price: 59000, url: "https://shopee.co.id" },
+      ],
+    };
+
+    let currentCategory = null;
+    let currentProducts = [];
+
+    function loadCategory(cat) {
+      currentCategory = cat;
+      const list = document.getElementById("productList");
+      const title = document.getElementById("categoryTitle");
+      const filterSection = document.getElementById("filterSection");
+
+      title.textContent = cat.charAt(0).toUpperCase() + cat.slice(1);
+      list.innerHTML = "";
+      filterSection.style.display = "block";
+
+      currentProducts = demoProducts[cat];
+      displayProducts(currentProducts);
+    }
+
+    function displayProducts(products) {
+      const list = document.getElementById("productList");
+      list.innerHTML = "";
+
+      if (products.length === 0) {
+        list.innerHTML = "<p>Tidak ada produk dalam kategori ini.</p>";
+        return;
+      }
+
+      products.forEach((p) => {
+        const card = document.createElement("div");
+        card.className = "product";
+        card.innerHTML = `
+          <img src="${p.image}" alt="${p.name}">
+          <div class="info">
+            <h3>${p.name}</h3>
+            <p>Rp ${p.price.toLocaleString()}</p>
+          </div>
+          <button onclick="window.open('${p.url}', '_blank')">Lihat di Shopee</button>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function filterByPrice() {
+      const filterValue = document.getElementById("priceFilter").value;
+      let filtered = currentProducts;
+
+      if (filterValue === "murah") {
+        filtered = currentProducts.filter(p => p.price < 100000);
+      } else if (filterValue === "sedang") {
+        filtered = currentProducts.filter(p => p.price >= 100000 && p.price <= 200000);
+      } else if (filterValue === "mahal") {
+        filtered = currentProducts.filter(p => p.price > 200000);
+      }
+
+      displayProducts(filtered);
+    }
+  </script>
+</body>
+</html>
